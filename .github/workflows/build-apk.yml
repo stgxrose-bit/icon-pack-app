@@ -19,6 +19,12 @@ jobs:
         distribution: 'zulu'
         java-version: '17'
 
+    - name: Create Gradle Settings If Missing
+      run: |
+        if [ ! -f "settings.gradle" ] && [ ! -f "settings.gradle.kts" ]; then
+          echo "include ':app'" > settings.gradle
+        fi
+
     - name: Generate Gradle Wrapper
       run: gradle wrapper
 
