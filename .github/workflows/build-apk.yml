@@ -19,17 +19,10 @@ jobs:
         distribution: 'zulu'
         java-version: '17'
 
-    - name: Create Gradle Settings If Missing
+    - name: Download Gradle Wrapper Script
       run: |
-        if [ ! -f "settings.gradle" ] && [ ! -f "settings.gradle.kts" ]; then
-          echo "include ':app'" > settings.gradle
-        fi
-
-    - name: Generate Gradle Wrapper
-      run: gradle wrapper
-
-    - name: Grant execute permission for Gradle
-      run: chmod +x ./gradlew
+        curl -o gradlew https://raw.githubusercontent.com/gradle/gradle/v8.5.0/gradlew
+        chmod +x ./gradlew
 
     - name: Build Debug APK with Gradle
       run: ./gradlew assembleDebug
