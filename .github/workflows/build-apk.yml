@@ -19,13 +19,11 @@ jobs:
         distribution: 'zulu'
         java-version: '17'
 
-    - name: Download Gradle Wrapper Script
-      run: |
-        curl -o gradlew https://raw.githubusercontent.com/gradle/gradle/v8.5.0/gradlew
-        chmod +x ./gradlew
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v3
 
     - name: Build Debug APK with Gradle
-      run: ./gradlew assembleDebug
+      run: gradle assembleDebug
 
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
